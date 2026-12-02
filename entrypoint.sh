@@ -24,6 +24,8 @@ git config --global --add safe.directory /github/workspace
 
 echo "Verifying the version matches the gem version"
 VERSION_TAG=$(echo $GITHUB_REF | cut -d / -f 3)
+# accept both '1.2.3' and 'v1.2.3' tags
+VERSION_TAG=${VERSION_TAG#v}
 GEM_VERSION=$(ruby -e "require 'rubygems'; gemspec = Dir.entries('.').find { |file| file =~ /.*\.gemspec/ }; spec = Gem::Specification::load(gemspec); puts spec.version")
 # pre release versions have a .pre. prefix after the minor version
 # '1.2.3.pre.beta.4' -> '1.2.3-beta.4'
