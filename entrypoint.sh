@@ -24,6 +24,8 @@ git config --global --add safe.directory /github/workspace
 
 echo "Verifying the version matches the gem version"
 VERSION_TAG=$(echo $GITHUB_REF | cut -d / -f 3)
+# accept both '1.2.3' and 'v1.2.3' tags
+VERSION_TAG=${VERSION_TAG#v}
 GEM_VERSION=$(ruby -e "require 'rubygems'; gemspec = Dir.entries('.').find { |file| file =~ /.*\.gemspec/ }; spec = Gem::Specification::load(gemspec); puts spec.version")
 # pre release versions have a .pre. prefix after the minor version
 # '1.2.3.pre.beta.4' -> '1.2.3-beta.4'
@@ -31,6 +33,9 @@ GEM_VERSION=${GEM_VERSION/.pre./-}
 
 if [[ $VERSION_TAG != $GEM_VERSION ]]; then
   echo "Version tag does not match gem version"
+  echo "  tag:         ${GITHUB_REF#refs/tags/}"
+  echo "  gem version: ${GEM_VERSION}"
+  echo "Push a tag matching the gem version (e.g. '${GEM_VERSION}' or 'v${GEM_VERSION}'), or update the gem version to match the tag."
   exit 2;
 fi
 
