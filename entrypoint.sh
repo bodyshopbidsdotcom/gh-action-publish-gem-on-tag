@@ -33,6 +33,9 @@ GEM_VERSION=${GEM_VERSION/.pre./-}
 
 if [[ $VERSION_TAG != $GEM_VERSION ]]; then
   echo "Version tag does not match gem version"
+  echo "  tag:         ${GITHUB_REF#refs/tags/}"
+  echo "  gem version: ${GEM_VERSION}"
+  echo "Push a tag matching the gem version (e.g. '${GEM_VERSION}' or 'v${GEM_VERSION}'), or update the gem version to match the tag."
   exit 2;
 fi
 
